@@ -32,5 +32,12 @@ data "azurerm_storage_account_blob_container_sas" "storage_account_blob_containe
       write                   = permissions.value.write
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 

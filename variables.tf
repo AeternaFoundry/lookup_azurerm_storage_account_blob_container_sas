@@ -29,6 +29,8 @@ Optional:
         - set_immutability_policy (optional)
         - tags (optional)
         - write (optional)
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -58,6 +60,9 @@ EOT
       set_immutability_policy = optional(bool)
       tags                    = optional(bool)
       write                   = optional(bool)
+    }))
+    timeouts = optional(object({
+      read = optional(string)
     }))
   }))
   validation {
